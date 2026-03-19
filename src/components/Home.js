@@ -44,11 +44,12 @@ const Home = () => {
 
     return (
         <div style={{ padding: '20px', maxWidth: '1200px', margin: '0 auto' }}>
-            <h1>Agende seu Corte</h1>
+            <h1 style = {{ textAlign: 'center',fontFamily:'arial' }}>BarbeariaFull</h1>
+            <h2 style ={{fontFamily: 'arial'}}>Agende seu Corte</h2>
             
             {/* Seleção de Barbeiro */}
             <section style={{ margin: '20px 0' }}>
-                <h3>1. Escolha o Barbeiro</h3>
+                <h3 style ={{fontFamily: 'arial'}}>. Escolha o Barbeiro</h3>
                 <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap' }}>
                     {barbeiros.map(barbeiro => (
                         <div 
@@ -60,10 +61,20 @@ const Home = () => {
                                 borderRadius: '10px',
                                 cursor: 'pointer',
                                 textAlign: 'center',
-                                minWidth: '150px'
+                                minWidth: '190px'
                             }}
                         >
-                            <div style={{ width: '80px', height: '80px', background: '#ddd', borderRadius: '50%', margin: '0 auto 10px' }}></div>
+                            <img 
+                                        src={barbeiro.foto}
+                                        alt={barbeiro.nome}
+                                        style={{
+                                            width: '110px',
+                                            height: '115px',
+                                            borderRadius: '50%',
+                                            objectFit: 'cover',
+                                            margin: '0 auto 1px'
+                                        }}
+                                        />
                             <h4>{barbeiro.nome}</h4>
                             <p>{barbeiro.especialidade}</p>
                         </div>
@@ -73,7 +84,7 @@ const Home = () => {
 
             {/* Seleção de Serviço */}
             <section style={{ margin: '20px 0' }}>
-                <h3>2. Escolha o Serviço</h3>
+                <h3 style ={{fontFamily: 'arial'}}>. Escolha o Serviço</h3>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '20px' }}>
                     {servicos.map(servico => (
                         <div 
@@ -86,9 +97,17 @@ const Home = () => {
                                 cursor: 'pointer'
                             }}
                         >
-                            <div style={{ height: '150px', background: '#f0f0f0', marginBottom: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                                📷 Foto do Corte
-                            </div>
+                            <img
+                                src={servico.foto}
+                                alt={servico.nome}
+                                style={{
+                                    width: '100%',
+                                    height: '250px',
+                                    objectFit: 'cover',
+                                    borderRadius: '10px',
+                                    marginBottom: '10px'
+                                }}
+                                />
                             <h4>{servico.nome}</h4>
                             <p>{servico.descricao}</p>
                             <p style={{ fontWeight: 'bold', color: '#333' }}>R$ {servico.preco}</p>
@@ -100,7 +119,7 @@ const Home = () => {
 
             {/* Seleção de Data e Hora */}
             <section style={{ margin: '20px 0' }}>
-                <h3>3. Escolha Data e Hora</h3>
+                <h3 style ={{fontFamily: 'arial'}}>. Escolha Data e Hora</h3>
                 <input 
                     type="date" 
                     value={selectedDate}
@@ -111,7 +130,7 @@ const Home = () => {
                 
                 {availableTimes.length > 0 && (
                     <div style={{ marginTop: '15px' }}>
-                        <p>Horários disponíveis:</p>
+                        <p style ={{fontFamily: 'arial'}}>Horários disponíveis:</p>
                         <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginTop: '10px' }}>
                             {availableTimes.map(time => (
                                 <button
@@ -145,7 +164,8 @@ const Home = () => {
                     borderRadius: '5px',
                     fontSize: '18px',
                     cursor: 'pointer',
-                    marginTop: '20px'
+                    marginTop: '20px',
+                    fontFamily: 'arial'
                 }}
             >
                 Continuar para Pagamento

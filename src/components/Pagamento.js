@@ -45,18 +45,18 @@ const Pagamento = () => {
 
     return (
         <div style={{ padding: '20px', maxWidth: '800px', margin: '0 auto' }}>
-            <h1>Pagamento</h1>
+            <h1 style ={{fontFamily: 'arial'}}>Pagamento</h1>
             
             <div style={{ background: '#f5f5f5', padding: '20px', borderRadius: '10px', marginBottom: '20px' }}>
-                <h3>Resumo do Agendamento</h3>
-                <p><strong>Serviço:</strong> {servico.nome}</p>
-                <p><strong>Valor:</strong> R$ {servico.preco}</p>
-                <p><strong>Data:</strong> {new Date(agendamento.data_hora).toLocaleString('pt-BR')}</p>
+                <h3 style ={{fontFamily: 'arial'}}>Resumo do Agendamento</h3>
+                <p style ={{fontFamily: 'arial'}}><strong>Serviço:</strong> {servico.nome}</p>
+                <p style ={{fontFamily: 'arial'}}><strong>Valor:</strong> R$ {servico.preco}</p>
+                <p style ={{fontFamily: 'arial'}}><strong>Data:</strong> {new Date(agendamento.data_hora).toLocaleString('pt-BR')}</p>
             </div>
 
-            <h3>Escolha a forma de pagamento:</h3>
+            <h3 style ={{fontFamily: 'arial'}}>Escolha a forma de pagamento:</h3>
             
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '15px', margin: '20px 0' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '15px', margin: '20px 0', fontFamily: 'arial' }}>
                 <label style={{ padding: '15px', border: formaPagamento === 'loja' ? '2px solid #333' : '1px solid #ddd', borderRadius: '10px', cursor: 'pointer' }}>
                     <input 
                         type="radio" 
@@ -137,7 +137,7 @@ const Pagamento = () => {
             {/* Área de Cartão (simplificada - em produção use Stripe ou Mercado Pago) */}
             {(formaPagamento === 'debito' || formaPagamento === 'credito') && (
                 <div style={{ padding: '20px', background: '#f5f5f5', borderRadius: '10px', margin: '20px 0' }}>
-                    <h4>Dados do Cartão</h4>
+                    <h4 style ={{fontFamily: 'arial'}}>Dados do Cartão</h4>
                     <input type="text" placeholder="Número do cartão" style={{ width: '100%', padding: '10px', margin: '5px 0' }} />
                     <div style={{ display: 'flex', gap: '10px' }}>
                         <input type="text" placeholder="MM/AA" style={{ flex: 1, padding: '10px' }} />
